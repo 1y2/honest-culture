@@ -1,0 +1,794 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>清风守廉 · 正气铸魂 - 廉洁文化微展</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.8/dist/chart.umd.min.js"></script>
+    <!-- 自定义Tailwind配置 -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#165DFF',
+                        lotus: '#d1e7dd',
+                        bamboo: '#2e7d32',
+                        ink: '#212529',
+                        paper: '#f8f9fa',
+                    },
+                    fontFamily: {
+                        chinese: ['"Ma Shan Zheng"', '"Noto Serif SC"', 'serif'],
+                    },
+                    backgroundImage: {
+                        'ink-pattern': "url('images/bg-ink.jpg')", 
+                        'lotus-bg': "url('images/bg-lotus.jpg')", 
+                    }
+                }
+            }
+        }
+    </script>
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .text-shadow {
+                text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+            }
+            .ink-border {
+                border-image: url('https://picsum.photos/id/175/200/200') 30 stretch;
+            }
+            .scroll-smooth {
+                scroll-behavior: smooth;
+            }
+            .bamboo-decoration {
+                background: linear-gradient(90deg, transparent, #2e7d32, transparent);
+                height: 1px;
+            }
+        }
+
+        /* 水墨动画效果 */
+        @keyframes inkSpread {
+            0% { opacity: 0; transform: scale(0.8); }
+            100% { opacity: 1; transform: scale(1); }
+        }
+        .ink-animate {
+            animation: inkSpread 0.8s ease-in-out;
+        }
+
+        /* 荷花微动效果 */
+        @keyframes lotusFloat {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-5px); }
+        }
+        .lotus-animate {
+            animation: lotusFloat 3s ease-in-out infinite;
+        }
+    </style>
+    <!-- 引入书法字体 -->
+    <link href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=Noto+Serif+SC:wght@400;700;900&display=swap" rel="stylesheet">
+</head>
+<body class="bg-paper font-chinese scroll-smooth antialiased">
+    <!-- 顶部导航 -->
+    <nav class="fixed top-0 left-0 right-0 z-50 bg-white/90 backdrop-blur-sm shadow-sm">
+        <div class="container mx-auto px-4 py-3 flex justify-between items-center">
+            <div class="flex items-center gap-2">
+                <i class="fa fa-leaf text-bamboo text-xl"></i>
+                <span class="text-ink font-bold text-lg">清风守廉</span>
+            </div>
+            <div class="flex gap-4 text-sm">
+                <a href="#story" class="text-ink/80 hover:text-bamboo transition">廉洁故事</a>
+                <a href="#quotes" class="text-ink/80 hover:text-bamboo transition">名言警句</a>
+                <a href="#test" class="text-ink/80 hover:text-bamboo transition">廉洁自测</a>
+                <a href="#promise" class="text-ink/80 hover:text-bamboo transition">廉洁承诺</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 首屏banner -->
+    <header class="relative h-screen flex items-center justify-center bg-ink-pattern bg-cover bg-center bg-no-repeat pt-16">
+        <div class="absolute inset-0 bg-black/40"></div>
+        <div class="relative text-center px-4 ink-animate">
+            <h1 class="text-white text-[clamp(2.5rem,8vw,5rem)] font-bold mb-4 text-shadow">
+                清风守廉 · 正气铸魂
+            </h1>
+            <p class="text-white/90 text-[clamp(1rem,3vw,1.5rem)] mb-8 max-w-2xl mx-auto">
+                一身正气两袖清风，一尘不染克己奉公<br>
+                不忘初心方得始终，廉洁自律方显本色
+            </p>
+            <a href="#story" class="inline-block bg-bamboo/90 hover:bg-bamboo text-white py-3 px-8 rounded-full transition-all transform hover:scale-105">
+                走进廉洁文化 <i class="fa fa-arrow-down ml-2"></i>
+            </a>
+        </div>
+        <div class="absolute bottom-8 left-0 right-0 flex justify-center">
+            <div class="animate-bounce">
+                <i class="fa fa-angle-down text-white text-2xl"></i>
+            </div>
+        </div>
+    </header>
+
+    <!-- 廉洁故事板块 -->
+    <section id="story" class="py-20 px-4">
+        <div class="container mx-auto">
+            <div class="text-center mb-16">
+                <h2 class="text-[clamp(1.8rem,5vw,2.5rem)] font-bold text-ink mb-4">
+                    <span class="relative inline-block">
+                        廉洁故事
+                        <div class="bamboo-decoration absolute bottom-0 left-0 right-0"></div>
+                    </span>
+                </h2>
+                <p class="text-ink/70 max-w-2xl mx-auto">品廉洁故事，悟清风正气，以史为鉴，守廉洁初心</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- 故事卡片1 - 包拯 -->
+                <div class="bg-white rounded-xl shadow-lg overflow-hidden transform hover:scale-102 transition-all lotus-animate">
+                    <div class="h-48 overflow-hidden">
+                        <img src="images/story-baozheng.jpg" alt="包拯廉洁故事" class="w-full h-full object-cover"> <!-- 水墨人物风格 -->
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-ink mb-3">包拯：铁面无私 清廉如水</h3>
+                        <p class="text-ink/80 mb-4">
+                            包拯为官清廉，从不接受贿赂，也不徇私情。他在端州任知州时，当地盛产端砚，前任官员常以进贡为名，额外索取数十倍的砚台巴结权贵，而包拯离任时，连一方端砚也未曾带走。他的"清心为治本，直道是身谋"成为千古名句。
+                        </p>
+                    </div>
+                </div>
+
+                <!-- 故事卡片2 - 于谦 -->
+                <div class="bg-white rounded-xl shadow-lg overflow-hidden transform hover:scale-102 transition-all lotus-animate" style="animation-delay: 0.2s">
+                    <div class="h-48 overflow-hidden">
+                        <img src="images/story-yuqian.jpg" alt="于谦廉洁故事" class="w-full h-full object-cover"> <!-- 竹石风格 -->
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-ink mb-3">于谦：两袖清风 留名青史</h3>
+                        <p class="text-ink/80 mb-4">
+                            明朝名臣于谦，为官清廉，从不收受贿赂。他巡抚河南、山西时，每次进京奏事，都是空着手去。有人劝他带些土特产打点关系，他便作《入京》诗明志："清风两袖朝天去，免得闾阎话短长"，成为"两袖清风"典故的由来。
+                        </p>
+                    </div>
+                </div>
+
+                <!-- 故事卡片3 - 焦裕禄 -->
+                <div class="bg-white rounded-xl shadow-lg overflow-hidden transform hover:scale-102 transition-all lotus-animate" style="animation-delay: 0.4s">
+                    <div class="h-48 overflow-hidden">
+                        <img src="images/story-jiaoyulu.jpg" alt="焦裕禄廉洁故事" class="w-full h-full object-cover"> <!-- 兰考焦桐风格 -->
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-ink mb-3">焦裕禄：廉洁奉公 一心为民</h3>
+                        <p class="text-ink/80 mb-4">
+                            焦裕禄在兰考任职期间，始终保持艰苦朴素的作风，从不搞特殊化。他拒绝为家人谋取任何私利，连女儿想买一块饼干都不允许。他用自己的一言一行，诠释了共产党人的廉洁本色，成为全党学习的榜样。
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 名言警句板块 -->
+    <section id="quotes" class="py-20 px-4 bg-lotus-bg bg-cover bg-center bg-no-repeat relative">
+        <div class="absolute inset-0 bg-white/80"></div>
+        <div class="container mx-auto relative">
+            <div class="text-center mb-16">
+                <h2 class="text-[clamp(1.8rem,5vw,2.5rem)] font-bold text-ink mb-4">
+                    <span class="relative inline-block">
+                        名言警句
+                        <div class="bamboo-decoration absolute bottom-0 left-0 right-0"></div>
+                    </span>
+                </h2>
+                <p class="text-ink/70 max-w-2xl mx-auto">诵廉洁箴言，守初心使命，以言明志，以行践诺</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto">
+                <!-- 名言卡片1 -->
+                <div class="bg-white/90 backdrop-blur-sm p-8 rounded-xl shadow-md border-l-4 border-bamboo">
+                    <i class="fa fa-quote-left text-bamboo/50 text-4xl absolute -top-4 -left-2"></i>
+                    <p class="text-xl text-ink italic mb-4 pl-4">
+                        其身正，不令而行；其身不正，虽令不从。
+                    </p>
+                    <p class="text-right text-ink/70">—— 孔子《论语》</p>
+                </div>
+
+                <!-- 名言卡片2 -->
+                <div class="bg-white/90 backdrop-blur-sm p-8 rounded-xl shadow-md border-l-4 border-bamboo">
+                    <i class="fa fa-quote-left text-bamboo/50 text-4xl absolute -top-4 -left-2"></i>
+                    <p class="text-xl text-ink italic mb-4 pl-4">
+                        公生明，廉生威。
+                    </p>
+                    <p class="text-right text-ink/70">—— 朱舜水《伯养说》</p>
+                </div>
+
+                <!-- 名言卡片3 -->
+                <div class="bg-white/90 backdrop-blur-sm p-8 rounded-xl shadow-md border-l-4 border-bamboo">
+                    <i class="fa fa-quote-left text-bamboo/50 text-4xl absolute -top-4 -left-2"></i>
+                    <p class="text-xl text-ink italic mb-4 pl-4">
+                        粉身碎骨浑不怕，要留清白在人间。
+                    </p>
+                    <p class="text-right text-ink/70">—— 于谦《石灰吟》</p>
+                </div>
+
+                <!-- 名言卡片4 -->
+                <div class="bg-white/90 backdrop-blur-sm p-8 rounded-xl shadow-md border-l-4 border-bamboo">
+                    <i class="fa fa-quote-left text-bamboo/50 text-4xl absolute -top-4 -left-2"></i>
+                    <p class="text-xl text-ink italic mb-4 pl-4">
+                        不要人夸颜色好，只留清气满乾坤。
+                    </p>
+                    <p class="text-right text-ink/70">—— 王冕《墨梅》</p>
+                </div>
+
+                <!-- 名言卡片5 -->
+                <div class="bg-white/90 backdrop-blur-sm p-8 rounded-xl shadow-md border-l-4 border-bamboo">
+                    <i class="fa fa-quote-left text-bamboo/50 text-4xl absolute -top-4 -left-2"></i>
+                    <p class="text-xl text-ink italic mb-4 pl-4">
+                        廉洁修身，廉洁齐家，廉洁从政。
+                    </p>
+                    <p class="text-right text-ink/70">—— 新时代廉洁准则</p>
+                </div>
+
+                <!-- 名言卡片6 -->
+                <div class="bg-white/90 backdrop-blur-sm p-8 rounded-xl shadow-md border-l-4 border-bamboo">
+                    <i class="fa fa-quote-left text-bamboo/50 text-4xl absolute -top-4 -left-2"></i>
+                    <p class="text-xl text-ink italic mb-4 pl-4">
+                        清风两袖朝天去，免得闾阎话短长。
+                    </p>
+                    <p class="text-right text-ink/70">—— 于谦《入京》</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 廉洁自测板块（10题版） -->
+    <section id="test" class="py-20 px-4">
+        <div class="container mx-auto">
+            <div class="text-center mb-16">
+                <h2 class="text-[clamp(1.8rem,5vw,2.5rem)] font-bold text-ink mb-4">
+                    <span class="relative inline-block">
+                        廉洁自测
+                        <div class="bamboo-decoration absolute bottom-0 left-0 right-0"></div>
+                    </span>
+                </h2>
+                <p class="text-ink/70 max-w-2xl mx-auto">自检自省，常思廉洁，筑牢思想防线</p>
+                <div class="mt-4 text-sm text-ink/60" id="quiz-progress">当前进度：1/10题</div>
+            </div>
+
+            <div class="max-w-2xl mx-auto bg-white rounded-xl shadow-lg p-8">
+                <div id="quiz-container" class="mb-8">
+                    <!-- 题1 -->
+                    <div class="quiz-item active">
+                        <h3 class="text-xl font-bold text-ink mb-4">1. 面对管理服务对象赠送的礼品礼金，你会？</h3>
+                        <div class="space-y-3">
+                            <label class="flex items-center gap-3 p-3 border rounded-lg hover:bg-lotus transition">
+                                <input type="radio" name="q1" value="0" class="accent-bamboo">
+                                <span>欣然接受，认为是正常人情往来</span>
+                            </label>
+                            <label class="flex items-center gap-3 p-3 border rounded-lg hover:bg-lotus transition">
+                                <input type="radio" name="q1" value="1" class="accent-bamboo">
+                                <span>犹豫后收下，承诺不利用职权办事</span>
+                            </label>
+                            <label class="flex items-center gap-3 p-3 border rounded-lg hover:bg-lotus transition">
+                                <input type="radio" name="q1" value="2" class="accent-bamboo">
+                                <span>坚决拒绝，并向对方说明廉洁规定</span>
+                            </label>
+                        </div>
+                        <button class="next-btn mt-6 bg-primary text-white py-2 px-6 rounded-lg hover:bg-primary/90 transition">
+                            下一题 <i class="fa fa-arrow-right ml-1"></i>
+                        </button>
+                    </div>
+
+                    <!-- 题2 -->
+                    <div class="quiz-item hidden">
+                        <h3 class="text-xl font-bold text-ink mb-4">2. 亲友请你利用职权为其办事，你会？</h3>
+                        <div class="space-y-3">
+                            <label class="flex items-center gap-3 p-3 border rounded-lg hover:bg-lotus transition">
+                                <input type="radio" name="q2" value="0" class="accent-bamboo">
+                                <span>碍于情面，违规为其办理</span>
+                            </label>
+                            <label class="flex items-center gap-3 p-3 border rounded-lg hover:bg-lotus transition">
+                                <input type="radio" name="q2" value="1" class="accent-bamboo">
+                                <span>表面答应，实际拖延不办</span>
+                            </label>
+                            <label class="flex items-center gap-3 p-3 border rounded-lg hover:bg-lotus transition">
+                                <input type="radio" name="q2" value="2" class="accent-bamboo">
+                                <span>明确拒绝，并解释相关规定，引导走正规流程</span>
+                            </label>
+                        </div>
+                        <div class="flex gap-4 mt-6">
+                            <button class="prev-btn bg-gray-200 text-ink py-2 px-6 rounded-lg hover:bg-gray-300 transition">
+                                <i class="fa fa-arrow-left mr-1"></i> 上一题
+                            </button>
+                            <button class="next-btn bg-primary text-white py-2 px-6 rounded-lg hover:bg-primary/90 transition">
+                                下一题 <i class="fa fa-arrow-right ml-1"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- 题3 -->
+                    <div class="quiz-item hidden">
+                        <h3 class="text-xl font-bold text-ink mb-4">3. 你认为廉洁自律的关键是？</h3>
+                        <div class="space-y-3">
+                            <label class="flex items-center gap-3 p-3 border rounded-lg hover:bg-lotus transition">
+                                <input type="radio" name="q3" value="0" class="accent-bamboo">
+                                <span>不被发现就行，偶尔违规没关系</span>
+                            </label>
+                            <label class="flex items-center gap-3 p-3 border rounded-lg hover:bg-lotus transition">
+                                <input type="radio" name="q3" value="1" class="accent-bamboo">
+                                <span>主要靠制度约束，个人自觉为辅</span>
+                            </label>
+                            <label class="flex items-center gap-3 p-3 border rounded-lg hover:bg-lotus transition">
+                                <input type="radio" name="q3" value="2" class="accent-bamboo">
+                                <span>时刻自省自律，从思想上筑牢廉洁防线</span>
+                            </label>
+                        </div>
+                        <div class="flex gap-4 mt-6">
+                            <button class="prev-btn bg-gray-200 text-ink py-2 px-6 rounded-lg hover:bg-gray-300 transition">
+                                <i class="fa fa-arrow-left mr-1"></i> 上一题
+                            </button>
+                            <button class="next-btn bg-primary text-white py-2 px-6 rounded-lg hover:bg-primary/90 transition">
+                                下一题 <i class="fa fa-arrow-right ml-1"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- 题4 -->
+                    <div class="quiz-item hidden">
+                        <h3 class="text-xl font-bold text-ink mb-4">4. 收到管理对象的宴请邀请（可能影响公正履职），你会？</h3>
+                        <div class="space-y-3">
+                            <label class="flex items-center gap-3 p-3 border rounded-lg hover:bg-lotus transition">
+                                <input type="radio" name="q4" value="0" class="accent-bamboo">
+                                <span>欣然赴约，认为是正常社交</span>
+                            </label>
+                            <label class="flex items-center gap-3 p-3 border rounded-lg hover:bg-lotus transition">
+                                <input type="radio" name="q4" value="1" class="accent-bamboo">
+                                <span>犹豫后赴约，承诺不偏袒对方</span>
+                            </label>
+                            <label class="flex items-center gap-3 p-3 border rounded-lg hover:bg-lotus transition">
+                                <input type="radio" name="q4" value="2" class="accent-bamboo">
+                                <span>婉言拒绝，并说明廉洁纪律要求</span>
+                            </label>
+                        </div>
+                        <div class="flex gap-4 mt-6">
+                            <button class="prev-btn bg-gray-200 text-ink py-2 px-6 rounded-lg hover:bg-gray-300 transition">
+                                <i class="fa fa-arrow-left mr-1"></i> 上一题
+                            </button>
+                            <button class="next-btn bg-primary text-white py-2 px-6 rounded-lg hover:bg-primary/90 transition">
+                                下一题 <i class="fa fa-arrow-right ml-1"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- 题5 -->
+                    <div class="quiz-item hidden">
+                        <h3 class="text-xl font-bold text-ink mb-4">5. 发现同事存在轻微廉洁违规行为，你会？</h3>
+                        <div class="space-y-3">
+                            <label class="flex items-center gap-3 p-3 border rounded-lg hover:bg-lotus transition">
+                                <input type="radio" name="q5" value="0" class="accent-bamboo">
+                                <span>视而不见，怕得罪人</span>
+                            </label>
+                            <label class="flex items-center gap-3 p-3 border rounded-lg hover:bg-lotus transition">
+                                <input type="radio" name="q5" value="1" class="accent-bamboo">
+                                <span>私下提醒，但不向上级报告</span>
+                            </label>
+                            <label class="flex items-center gap-3 p-3 border rounded-lg hover:bg-lotus transition">
+                                <input type="radio" name="q5" value="2" class="accent-bamboo">
+                                <span>及时提醒并按规定向上级反映</span>
+                            </label>
+                        </div>
+                        <div class="flex gap-4 mt-6">
+                            <button class="prev-btn bg-gray-200 text-ink py-2 px-6 rounded-lg hover:bg-gray-300 transition">
+                                <i class="fa fa-arrow-left mr-1"></i> 上一题
+                            </button>
+                            <button class="next-btn bg-primary text-white py-2 px-6 rounded-lg hover:bg-primary/90 transition">
+                                下一题 <i class="fa fa-arrow-right ml-1"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- 题6 -->
+                    <div class="quiz-item hidden">
+                        <h3 class="text-xl font-bold text-ink mb-4">6. 单位采购物资时，供应商暗示给你回扣，你会？</h3>
+                        <div class="space-y-3">
+                            <label class="flex items-center gap-3 p-3 border rounded-lg hover:bg-lotus transition">
+                                <input type="radio" name="q6" value="0" class="accent-bamboo">
+                                <span>接受回扣，优先选择该供应商</span>
+                            </label>
+                            <label class="flex items-center gap-3 p-3 border rounded-lg hover:bg-lotus transition">
+                                <input type="radio" name="q6" value="1" class="accent-bamboo">
+                                <span>拒绝回扣，但仍考虑该供应商</span>
+                            </label>
+                            <label class="flex items-center gap-3 p-3 border rounded-lg hover:bg-lotus transition">
+                                <input type="radio" name="q6" value="2" class="accent-bamboo">
+                                <span>拒绝回扣并记录上报，按规定公平采购</span>
+                            </label>
+                        </div>
+                        <div class="flex gap-4 mt-6">
+                            <button class="prev-btn bg-gray-200 text-ink py-2 px-6 rounded-lg hover:bg-gray-300 transition">
+                                <i class="fa fa-arrow-left mr-1"></i> 上一题
+                            </button>
+                            <button class="next-btn bg-primary text-white py-2 px-6 rounded-lg hover:bg-primary/90 transition">
+                                下一题 <i class="fa fa-arrow-right ml-1"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- 题7 -->
+                    <div class="quiz-item hidden">
+                        <h3 class="text-xl font-bold text-ink mb-4">7. 节假日收到管理对象的电子红包，你会？</h3>
+                        <div class="space-y-3">
+                            <label class="flex items-center gap-3 p-3 border rounded-lg hover:bg-lotus transition">
+                                <input type="radio" name="q7" value="0" class="accent-bamboo">
+                                <span>直接领取，认为金额小没关系</span>
+                            </label>
+                            <label class="flex items-center gap-3 p-3 border rounded-lg hover:bg-lotus transition">
+                                <input type="radio" name="q7" value="1" class="accent-bamboo">
+                                <span>领取后返还等额红包，保持人情</span>
+                            </label>
+                            <label class="flex items-center gap-3 p-3 border rounded-lg hover:bg-lotus transition">
+                                <input type="radio" name="q7" value="2" class="accent-bamboo">
+                                <span>拒绝领取，并提醒对方遵守廉洁规定</span>
+                            </label>
+                        </div>
+                        <div class="flex gap-4 mt-6">
+                            <button class="prev-btn bg-gray-200 text-ink py-2 px-6 rounded-lg hover:bg-gray-300 transition">
+                                <i class="fa fa-arrow-left mr-1"></i> 上一题
+                            </button>
+                            <button class="next-btn bg-primary text-white py-2 px-6 rounded-lg hover:bg-primary/90 transition">
+                                下一题 <i class="fa fa-arrow-right ml-1"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- 题8 -->
+                    <div class="quiz-item hidden">
+                        <h3 class="text-xl font-bold text-ink mb-4">8. 你如何看待"小节不拘，大节不亏"的说法？</h3>
+                        <div class="space-y-3">
+                            <label class="flex items-center gap-3 p-3 border rounded-lg hover:bg-lotus transition">
+                                <input type="radio" name="q8" value="0" class="accent-bamboo">
+                                <span>认同，小问题不影响整体廉洁</span>
+                            </label>
+                            <label class="flex items-center gap-3 p-3 border rounded-lg hover:bg-lotus transition">
+                                <input type="radio" name="q8" value="1" class="accent-bamboo">
+                                <span>部分认同，只要不触犯红线即可</span>
+                            </label>
+                            <label class="flex items-center gap-3 p-3 border rounded-lg hover:bg-lotus transition">
+                                <input type="radio" name="q8" value="2" class="accent-bamboo">
+                                <span>不认同，廉洁需从细节做起，防微杜渐</span>
+                            </label>
+                        </div>
+                        <div class="flex gap-4 mt-6">
+                            <button class="prev-btn bg-gray-200 text-ink py-2 px-6 rounded-lg hover:bg-gray-300 transition">
+                                <i class="fa fa-arrow-left mr-1"></i> 上一题
+                            </button>
+                            <button class="next-btn bg-primary text-white py-2 px-6 rounded-lg hover:bg-primary/90 transition">
+                                下一题 <i class="fa fa-arrow-right ml-1"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- 题9 -->
+                    <div class="quiz-item hidden">
+                        <h3 class="text-xl font-bold text-ink mb-4">9. 出差时，接待方安排超标准住宿，你会？</h3>
+                        <div class="space-y-3">
+                            <label class="flex items-center gap-3 p-3 border rounded-lg hover:bg-lotus transition">
+                                <input type="radio" name="q9" value="0" class="accent-bamboo">
+                                <span>欣然接受，认为是正常接待</span>
+                            </label>
+                            <label class="flex items-center gap-3 p-3 border rounded-lg hover:bg-lotus transition">
+                                <input type="radio" name="q9" value="1" class="accent-bamboo">
+                                <span>犹豫后接受，事后补差价</span>
+                            </label>
+                            <label class="flex items-center gap-3 p-3 border rounded-lg hover:bg-lotus transition">
+                                <input type="radio" name="q9" value="2" class="accent-bamboo">
+                                <span>立即拒绝，要求按标准安排住宿</span>
+                            </label>
+                        </div>
+                        <div class="flex gap-4 mt-6">
+                            <button class="prev-btn bg-gray-200 text-ink py-2 px-6 rounded-lg hover:bg-gray-300 transition">
+                                <i class="fa fa-arrow-left mr-1"></i> 上一题
+                            </button>
+                            <button class="next-btn bg-primary text-white py-2 px-6 rounded-lg hover:bg-primary/90 transition">
+                                下一题 <i class="fa fa-arrow-right ml-1"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- 题10 -->
+                    <div class="quiz-item hidden">
+                        <h3 class="text-xl font-bold text-ink mb-4">10. 你认为廉洁教育的意义是？</h3>
+                        <div class="space-y-3">
+                            <label class="flex items-center gap-3 p-3 border rounded-lg hover:bg-lotus transition">
+                                <input type="radio" name="q10" value="0" class="accent-bamboo">
+                                <span>形式主义，没实际作用</span>
+                            </label>
+                            <label class="flex items-center gap-3 p-3 border rounded-lg hover:bg-lotus transition">
+                                <input type="radio" name="q10" value="1" class="accent-bamboo">
+                                <span>有一定作用，但主要靠个人自觉</span>
+                            </label>
+                            <label class="flex items-center gap-3 p-3 border rounded-lg hover:bg-lotus transition">
+                                <input type="radio" name="q10" value="2" class="accent-bamboo">
+                                <span>至关重要，是筑牢廉洁思想的重要保障</span>
+                            </label>
+                        </div>
+                        <div class="flex gap-4 mt-6">
+                            <button class="prev-btn bg-gray-200 text-ink py-2 px-6 rounded-lg hover:bg-gray-300 transition">
+                                <i class="fa fa-arrow-left mr-1"></i> 上一题
+                            </button>
+                            <button class="submit-btn bg-bamboo text-white py-2 px-6 rounded-lg hover:bg-bamboo/90 transition">
+                                提交答案 <i class="fa fa-check ml-1"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 测试结果 -->
+                <div id="result-container" class="hidden text-center py-8">
+                    <div class="mb-6">
+                        <canvas id="result-chart" width="200" height="200"></canvas>
+                    </div>
+                    <h3 class="text-2xl font-bold text-ink mb-4" id="result-title">廉洁先锋</h3>
+                    <p class="text-ink/80 mb-6" id="result-desc">
+                        你的廉洁意识很强，能够时刻坚守廉洁底线，值得称赞！
+                    </p>
+                    <button id="reset-quiz" class="bg-primary text-white py-2 px-8 rounded-lg hover:bg-primary/90 transition">
+                        重新测试
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 廉洁承诺板块 -->
+    <section id="promise" class="py-20 px-4 bg-ink text-white">
+        <div class="container mx-auto">
+            <div class="text-center mb-16">
+                <h2 class="text-[clamp(1.8rem,5vw,2.5rem)] font-bold mb-4">
+                    <span class="relative inline-block">
+                        廉洁承诺
+                        <div class="bamboo-decoration absolute bottom-0 left-0 right-0 bg-white"></div>
+                    </span>
+                </h2>
+                <p class="text-white/70 max-w-2xl mx-auto">立下廉洁誓言，践行廉洁承诺，永葆清廉本色</p>
+            </div>
+
+            <div class="max-w-2xl mx-auto bg-white/10 backdrop-blur-sm rounded-xl p-8 border border-white/20">
+                <div class="mb-8">
+                    <textarea id="promise-text" class="w-full h-40 bg-white/5 border border-white/20 rounded-lg p-4 text-white placeholder-white/50 focus:outline-none focus:ring-2 focus:ring-bamboo resize-none" placeholder="请写下你的廉洁承诺...">我郑重承诺：
+1. 坚守廉洁底线，不利用职权谋取私利；
+2. 严格遵守廉洁自律各项规定，自觉接受监督；
+3. 清白做人，干净做事，永葆共产党人的政治本色；
+4. 以身作则，带头弘扬廉洁文化，营造清风正气。</textarea>
+                </div>
+
+                <div class="flex flex-col md:flex-row gap-4 justify-between items-center">
+                    <div class="flex items-center gap-4 w-full md:w-auto">
+                        <input type="text" id="promise-name" class="bg-white/5 border border-white/20 rounded-lg p-2 px-4 text-white placeholder-white/50 focus:outline-none focus:ring-2 focus:ring-bamboo w-full md:w-64" placeholder="请输入您的姓名">
+                        <input type="date" id="promise-date" class="bg-white/5 border border-white/20 rounded-lg p-2 px-4 text-white focus:outline-none focus:ring-2 focus:ring-bamboo">
+                    </div>
+                    <button id="generate-promise" class="bg-bamboo hover:bg-bamboo/90 text-white py-3 px-8 rounded-lg transition transform hover:scale-105 w-full md:w-auto">
+                        生成我的廉洁承诺 <i class="fa fa-hand-o-right ml-2"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- 承诺展示区 -->
+            <div id="promise-display" class="hidden max-w-2xl mx-auto mt-12 bg-white rounded-xl shadow-lg p-8 text-ink text-center">
+                <h3 class="text-2xl font-bold mb-6">我的廉洁承诺书</h3>
+                <div class="border-b border-ink/20 pb-6 mb-6" id="promise-content">
+                    <!-- 动态填充 -->
+                </div>
+                <div class="flex justify-between items-center">
+                    <div>
+                        <span class="text-ink/70">承诺人：</span>
+                        <span id="display-name" class="font-bold"></span>
+                    </div>
+                    <div>
+                        <span class="text-ink/70">日期：</span>
+                        <span id="display-date" class="font-bold"></span>
+                    </div>
+                </div>
+                <button id="share-promise" class="mt-8 bg-primary hover:bg-primary/90 text-white py-3 px-8 rounded-lg transition">
+                    <i class="fa fa-share-alt mr-2"></i> 分享我的承诺
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- 页脚 -->
+    <footer class="bg-ink text-white py-12 px-4">
+        <div class="container mx-auto">
+            <div class="flex flex-col md:flex-row justify-between items-center mb-8">
+                <div class="flex items-center gap-2 mb-6 md:mb-0">
+                    <i class="fa fa-leaf text-bamboo text-xl"></i>
+                    <span class="font-bold text-xl">清风守廉</span>
+                </div>
+                <div class="flex gap-6">
+                    <a href="#" class="text-white/70 hover:text-white transition"><i class="fa fa-weixin text-xl"></i></a>
+                    <a href="#" class="text-white/70 hover:text-white transition"><i class="fa fa-weibo text-xl"></i></a>
+                    <a href="#" class="text-white/70 hover:text-white transition"><i class="fa fa-qq text-xl"></i></a>
+                </div>
+            </div>
+            <div class="bamboo-decoration mb-8 bg-white/20"></div>
+            <div class="text-center text-white/70 text-sm">
+                <p class="mt-2">清风正气，廉洁奉公，不忘初心，方得始终</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // 导航栏滚动效果
+        window.addEventListener('scroll', function() {
+            const nav = document.querySelector('nav');
+            if (window.scrollY > 100) {
+                nav.classList.add('shadow-md');
+                nav.classList.remove('shadow-sm');
+            } else {
+                nav.classList.remove('shadow-md');
+                nav.classList.add('shadow-sm');
+            }
+        });
+
+        // 廉洁自测逻辑（10题版）
+        const quizItems = document.querySelectorAll('.quiz-item');
+        const nextBtns = document.querySelectorAll('.next-btn');
+        const prevBtns = document.querySelectorAll('.prev-btn');
+        const submitBtn = document.querySelector('.submit-btn');
+        const resultContainer = document.getElementById('result-container');
+        const resetQuizBtn = document.getElementById('reset-quiz');
+        const quizProgress = document.getElementById('quiz-progress');
+        let currentQuestion = 0;
+
+        // 更新答题进度
+        function updateProgress() {
+            quizProgress.textContent = `当前进度：${currentQuestion + 1}/10题`;
+        }
+
+        // 下一题
+        nextBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                quizItems[currentQuestion].classList.remove('active');
+                quizItems[currentQuestion].classList.add('hidden');
+                currentQuestion++;
+                quizItems[currentQuestion].classList.remove('hidden');
+                quizItems[currentQuestion].classList.add('active');
+                updateProgress();
+            });
+        });
+
+        // 上一题
+        prevBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                quizItems[currentQuestion].classList.remove('active');
+                quizItems[currentQuestion].classList.add('hidden');
+                currentQuestion--;
+                quizItems[currentQuestion].classList.remove('hidden');
+                quizItems[currentQuestion].classList.add('active');
+                updateProgress();
+            });
+        });
+
+        // 提交答案（10题计分：每题0-2分，总分0-20分）
+        submitBtn.addEventListener('click', () => {
+            // 计算总分
+            let score = 0;
+            for (let i = 1; i <= 10; i++) {
+                const q = document.querySelector(`input[name="q${i}"]:checked`);
+                if (q) score += parseInt(q.value);
+            }
+
+            // 隐藏答题区，显示结果
+            quizItems.forEach(item => {
+                item.classList.remove('active');
+                item.classList.add('hidden');
+            });
+            resultContainer.classList.remove('hidden');
+
+            // 根据总分分级展示结果
+            const resultTitle = document.getElementById('result-title');
+            const resultDesc = document.getElementById('result-desc');
+            
+            if (score >= 18) {
+                resultTitle.textContent = '廉洁先锋';
+                resultDesc.textContent = '你的廉洁意识极强，能够时刻坚守廉洁底线，是大家学习的榜样！';
+            } else if (score >= 14) {
+                resultTitle.textContent = '廉洁模范';
+                resultDesc.textContent = '你的廉洁意识优秀，能够自觉遵守廉洁规定，继续保持！';
+            } else if (score >= 10) {
+                resultTitle.textContent = '廉洁合格';
+                resultDesc.textContent = '你的廉洁意识良好，但仍需时刻自省，不断强化廉洁自律意识。';
+            } else if (score >= 6) {
+                resultTitle.textContent = '廉洁警示';
+                resultDesc.textContent = '你的廉洁意识有待提高，需加强学习，筑牢思想防线。';
+            } else {
+                resultTitle.textContent = '廉洁风险';
+                resultDesc.textContent = '你的廉洁意识薄弱，存在较大廉洁风险，需立即整改，加强学习。';
+            }
+
+            // 绘制结果图表（总分20分）
+            const ctx = document.getElementById('result-chart').getContext('2d');
+            new Chart(ctx, {
+                type: 'doughnut',
+                data: {
+                    labels: ['廉洁得分', '待提升'],
+                    datasets: [{
+                        data: [score, 20 - score],
+                        backgroundColor: ['#2e7d32', '#e0e0e0'],
+                        borderWidth: 0
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    plugins: {
+                        legend: {
+                            position: 'bottom'
+                        },
+                        tooltip: {
+                            callbacks: {
+                                label: function(context) {
+                                    return context.label + ': ' + context.raw + '分';
+                                }
+                            }
+                        }
+                    },
+                    cutout: '70%'
+                }
+            });
+        });
+
+        // 重新测试
+        resetQuizBtn.addEventListener('click', () => {
+            // 重置单选框
+            document.querySelectorAll('input[type="radio"]').forEach(input => {
+                input.checked = false;
+            });
+            
+            // 重置界面
+            resultContainer.classList.add('hidden');
+            quizItems.forEach(item => {
+                item.classList.add('hidden');
+                item.classList.remove('active');
+            });
+            quizItems[0].classList.remove('hidden');
+            quizItems[0].classList.add('active');
+            currentQuestion = 0;
+            updateProgress();
+        });
+
+        // 廉洁承诺生成
+        const generatePromiseBtn = document.getElementById('generate-promise');
+        const promiseDisplay = document.getElementById('promise-display');
+        const promiseContent = document.getElementById('promise-content');
+        const displayName = document.getElementById('display-name');
+        const displayDate = document.getElementById('display-date');
+
+        generatePromiseBtn.addEventListener('click', () => {
+            const promiseText = document.getElementById('promise-text').value;
+            const promiseName = document.getElementById('promise-name').value || '匿名';
+            const promiseDate = document.getElementById('promise-date').value || new Date().toISOString().split('T')[0];
+
+            if (!promiseText) {
+                alert('请填写您的廉洁承诺！');
+                return;
+            }
+
+            // 填充承诺内容
+            promiseContent.innerHTML = promiseText.replace(/\n/g, '<br>');
+            displayName.textContent = promiseName;
+            displayDate.textContent = promiseDate;
+
+            // 显示承诺展示区
+            promiseDisplay.classList.remove('hidden');
+            
+            // 滚动到承诺展示区
+            promiseDisplay.scrollIntoView({ behavior: 'smooth' });
+        });
+
+        // 分享承诺
+        document.getElementById('share-promise').addEventListener('click', () => {
+            alert('承诺分享成功！让我们共同坚守廉洁底线，弘扬清风正气。');
+        });
+
+        // 初始化日期为今天
+        document.getElementById('promise-date').value = new Date().toISOString().split('T')[0];
+        
+        // 初始化进度显示
+        updateProgress();
+    </script>
+</body>
+</html>
